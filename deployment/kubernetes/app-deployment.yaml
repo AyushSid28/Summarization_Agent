@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: summarization-api
+  labels:
+    app: summarization-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: summarization-api
+  template:
+    metadata:
+      labels:
+        app: summarization-api
+    spec:
+      containers:
+      - name: summarization-api
+        image: summarization-agent:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8005
+        env:
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: "http://otel-collector:4317"
+        - name: OTEL_SERVICE_NAME
+          value: "summarization-api"
+        envFrom:
+        - secretRef:
+            name: summarization-api-secrets
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8005
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8005
+          initialDelaySeconds: 15
+          periodSeconds: 10

@@ -1,0 +1,35 @@
+# macOS, Python, env
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.env
+.env.*
+*.env
+
+# Virtual envs
+venv/
+.venv/
+.envrc
+.python-version
+
+# Caches and build
+.ipynb_checkpoints/
+.cache/
+build/
+dist/
+
+# Logs and temp
+*.log
+logs/
+tmp/
+
+# Data and large artifacts
+data/
+**/*.pdf
+**/*.json
+
+# Node (if present)
+node_modules/
